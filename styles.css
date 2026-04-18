@@ -1,0 +1,314 @@
+/* =========================================================
+   STILI PRINCIPALI - PW17 REPORT DI SOSTENIBILITA (ENI)
+   File CSS separato per mantenere il codice ordinato e riusabile
+   ========================================================= */
+
+:root {
+  --bg: #f4f7fb;
+  --surface: #ffffff;
+  --surface-2: #eef5ff;
+  --text: #1f2937;
+  --muted: #556070;
+  --primary: #0b5fff;
+  --primary-dark: #0847bf;
+  --border: #d7e1ee;
+  --success: #0f766e;
+  --shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+  --radius: 16px;
+  --radius-sm: 10px;
+  --max-width: 1120px;
+}
+
+/* Reset minimo per comportamento coerente tra browser */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.55;
+  color: var(--text);
+  background: linear-gradient(180deg, #f8fbff 0%, var(--bg) 100%);
+}
+
+/* Link di salto visibile quando riceve focus */
+.skip-link {
+  position: absolute;
+  left: 12px;
+  top: -40px;
+  background: #111827;
+  color: #fff;
+  padding: 8px 12px;
+  border-radius: 8px;
+  text-decoration: none;
+  z-index: 1000;
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+.container {
+  width: min(100% - 2rem, var(--max-width));
+  margin-inline: auto;
+}
+
+/* Header con hero + box informativo */
+.site-header {
+  background: radial-gradient(circle at top right, #d9e8ff 0%, #eff5ff 35%, transparent 70%);
+  border-bottom: 1px solid var(--border);
+  padding: 2rem 0 1.5rem;
+}
+
+.header-grid {
+  display: grid;
+  grid-template-columns: 1.35fr 0.9fr;
+  gap: 1rem;
+  align-items: start;
+}
+
+.eyebrow {
+  margin: 0 0 0.35rem;
+  color: var(--primary-dark);
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+h1 {
+  margin: 0 0 0.75rem;
+  font-size: clamp(1.5rem, 2vw + 1rem, 2.35rem);
+  line-height: 1.15;
+}
+
+.lead {
+  margin: 0;
+  color: var(--muted);
+  font-size: 1rem;
+}
+
+.header-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1rem 1rem 0.9rem;
+}
+
+.header-card h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.05rem;
+}
+
+.header-card ul {
+  margin: 0;
+  padding-left: 1rem;
+}
+
+.header-card li + li {
+  margin-top: 0.35rem;
+}
+
+/* Pannelli contenuti */
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1rem;
+  margin: 1rem 0;
+}
+
+.panel h2 {
+  margin-top: 0;
+  margin-bottom: 0.6rem;
+  font-size: 1.2rem;
+}
+
+.panel p {
+  margin: 0.55rem 0;
+}
+
+.panel-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: end;
+  flex-wrap: wrap;
+}
+
+.note {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+/* Card grid per aree ESG */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+
+.card {
+  background: linear-gradient(180deg, #fbfdff 0%, var(--surface-2) 100%);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.9rem;
+}
+
+.card h3 {
+  margin: 0 0 0.35rem;
+  font-size: 1.05rem;
+}
+
+/* Tabella report */
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.reports-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 880px;
+  background: #fff;
+}
+
+.reports-table caption {
+  text-align: left;
+  padding: 0.8rem;
+  font-weight: 700;
+  color: var(--primary-dark);
+  background: #f6f9ff;
+  border-bottom: 1px solid var(--border);
+}
+
+.reports-table th,
+.reports-table td {
+  border-bottom: 1px solid var(--border);
+  padding: 0.75rem 0.7rem;
+  vertical-align: top;
+}
+
+.reports-table thead th {
+  background: #f0f6ff;
+  color: #0f172a;
+  text-align: left;
+}
+
+.reports-table tbody tr:nth-child(even) {
+  background: #fbfdff;
+}
+
+.reports-table tbody tr:hover {
+  background: #f5f9ff;
+}
+
+/* Bottoni/link */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  background: var(--primary);
+  color: #fff;
+  text-decoration: none;
+  border: 1px solid var(--primary);
+  border-radius: 999px;
+  padding: 0.65rem 0.95rem;
+  font-weight: 700;
+  line-height: 1;
+  transition: transform 0.08s ease, background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.btn:hover {
+  background: var(--primary-dark);
+  border-color: var(--primary-dark);
+}
+
+.btn:focus-visible {
+  outline: 3px solid rgba(11, 95, 255, 0.35);
+  outline-offset: 2px;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn-small {
+  padding: 0.5rem 0.8rem;
+  font-size: 0.9rem;
+}
+
+.actions-row {
+  margin-top: 0.9rem;
+}
+
+/* Lista checklist */
+.check-list {
+  margin: 0.4rem 0 0.2rem;
+  padding-left: 1.15rem;
+}
+
+.check-list li + li {
+  margin-top: 0.35rem;
+}
+
+/* Footer */
+.site-footer {
+  margin-top: 1rem;
+  border-top: 1px solid var(--border);
+  background: #f8fbff;
+}
+
+.footer-grid {
+  display: grid;
+  gap: 0.25rem;
+  padding: 1rem 0 1.25rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.footer-grid p {
+  margin: 0;
+}
+
+/* Responsive: riduzione colonne e spazi su schermi piccoli */
+@media (max-width: 920px) {
+  .header-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cards {
+    grid-template-columns: 1fr;
+  }
+
+  .panel {
+    padding: 0.9rem;
+  }
+}
+
+@media (max-width: 600px) {
+  body {
+    line-height: 1.48;
+  }
+
+  .container {
+    width: min(100% - 1rem, var(--max-width));
+  }
+
+  .btn {
+    width: 100%;
+  }
+
+  .actions-row .btn {
+    justify-content: center;
+  }
+}
